@@ -1,0 +1,6 @@
+{
+  "name": "Subuh — Rumah 3D & Cahaya Vignette",
+  "description": "Eksplorasi 3D interaktif ruangan rumah bernuansa subuh biru, sinar pagi keemasan (god-rays), dan senja sore dengan efek vignette sinematik serta dunia interaktif Genie 4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
