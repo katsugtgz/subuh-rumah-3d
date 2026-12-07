@@ -116,24 +116,28 @@ export default function App() {
     setWeatherLoading(true);
     try {
       let data: LiveWeatherReport | null = null;
-      try {
-        const params = new URLSearchParams({
-          lat: String(lat),
-          lon: String(lon),
-          city: cityName,
-        });
-        const resp = await fetch(`/api/weather?${params.toString()}`, {
-          signal: controller.signal,
-        });
-        if (resp.ok) {
-          const contentType = resp.headers.get('content-type') || '';
-          if (contentType.includes('application/json')) {
-            data = (await resp.json()) as LiveWeatherReport;
+      const isStaticPagesHost =
+        typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
+      if (!isStaticPagesHost) {
+        try {
+          const params = new URLSearchParams({
+            lat: String(lat),
+            lon: String(lon),
+            city: cityName,
+          });
+          const resp = await fetch(`/api/weather?${params.toString()}`, {
+            signal: controller.signal,
+          });
+          if (resp.ok) {
+            const contentType = resp.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+              data = (await resp.json()) as LiveWeatherReport;
+            }
           }
+        } catch (proxyErr) {
+          if (controller.signal.aborted || reqId !== weatherRequestIdRef.current) return;
+          if (proxyErr instanceof DOMException && proxyErr.name === 'AbortError') return;
         }
-      } catch (proxyErr) {
-        if (controller.signal.aborted || reqId !== weatherRequestIdRef.current) return;
-        if (proxyErr instanceof DOMException && proxyErr.name === 'AbortError') return;
       }
 
       if (!data) {
