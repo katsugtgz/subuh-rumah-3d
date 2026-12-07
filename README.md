@@ -31,9 +31,9 @@
       <sub><b>Storm &amp; Handycam Zoom</b> · GPU rain streaks, swaying 3D trees &amp; <code>1.0x–5.2x</code> viewfinder <code>[C]</code></sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/showcase/04-upstairs-sunset-tour.gif" alt="17:35 Senja Sore Staircase Climb to Lantai 2" width="100%" />
+      <img src="docs/showcase/04-upstairs-sunset-tour.gif" alt="17:35 Senja Sore Lantai 2 Reading Loft & Stairwell Gallery" width="100%" />
       <br />
-      <sub><b>17:35 Senja Sore</b> · 16-step carpeted staircase climb up to the Lantai 2 reading loft</sub>
+      <sub><b>17:35 Senja Sore</b> · Copper-amber dusk shafts across the Lantai 2 reading loft &amp; stairwell gallery</sub>
     </td>
   </tr>
 </table>
